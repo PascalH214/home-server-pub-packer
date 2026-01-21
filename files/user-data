@@ -1,0 +1,35 @@
+#cloud-config
+autoinstall:
+  version: 1
+  locale: en_US
+  keyboard:
+    layout: us
+  ssh:
+    install-server: true
+    allow-pw: true
+    disable_root: true
+    ssh_quiet_keygen: true
+    allow_public_ssh_keys: true
+  packages:
+    - qemu-guest-agent
+    - sudo
+    - neovim
+    - pipx
+    - sshpass
+  storage:
+    layout:
+      name: direct
+    swap:
+      size: 0
+  user-data:
+    package_upgrade: false
+    timezone: Europe/Berlin
+    users:
+      - name: ubuntu
+        passwd: "$6$rounds=4096$4IsSwa8MpKRyG1n.$1R9nGFlSikLJEoOhFXRs66g2fNCZLZYaZo1zNy1y32m0jEo.ctdJtGk7Yh.rnMrs1F98wQ0b5XsVZ4NuKlytG1"
+        groups: [adm, sudo]
+        lock-passwd: false
+        sudo: ALL=(ALL) NOPASSWD:ALL
+        shell: /bin/bash
+        ssh_authorized_keys:
+          - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDALGjfjAZM5F3iVKScaoBakV+z+XGG7WWc1Q/MsB1XUxMJ6Meq2/o5XRD94Aylis4xPIqAH4fI0hbzoiE5+Gg9WT0PFrXzgHODRpHqthIxso/1dhwv8JegxkNQXW2WJFKD6JvOcwX0hWLyB8bXTOX38E+7HzLwGFOuOVHEDbwZ0RYqHogf+U2xeCT39NxO2WFfM8ou6gtKwoZE0Gq6L4Uwq7q7z1582T5UhAShq+jCgSfU6pLV4Ib9/8ha/6Au8ilJNTRP39GdunVjq7XGaCK3CUgZiZC3noLhppohbLZsFrqD06YiF/+9Ce1+4CavUI9AwsfC1jYegzvQY5xWkjxpp2Lmdx+vnn6wCM8OpacFML3uusOcyG/2u/hFkQSqbByyRrQi2S6DIK5z2uJpcI9ljApdUhkcJ1gUozQn3ZpRPzVMIAfzM92h5PlUrAp8/8z8wXGk5Nk7gw5C2rDuzCsVZXgQcUbY6Y0zF0sKWja/z/0aaEJt62GxhFpvqcAqHzDJq4AuEJDPF0ZRh2J+naaaP0REWC59Aevk07wQCqXlKNkO84BeFjXCgCRx6YcBmkOFO+dS+/cwEzcPQ/G1z1I5fnv/nVJMDhoLxa0twTUQpRCdyTv9rZWxZpsHx/uLAH7n26RcLXb7CR7hU8jduC6kLx+Pc6LzTOpywar1s0sz/Q== root@nas
